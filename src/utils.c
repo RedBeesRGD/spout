@@ -50,17 +50,20 @@ bool is_gc(u8 index) {
 	return 0;
 }
 
-void get_size_string(u32 value, char *buf, size_t buf_size) { // TODO: handle the weird cases better
-							      // (I vibe coded this one. sorry..)
-	if (value >= (1u << 30)) {
-        	snprintf(buf, buf_size, "%u GiB", (unsigned)((value + (1u << 30) - 1) >> 30));
-	} else if (value >= (1u << 20)) {
-        	snprintf(buf, buf_size, "%u MiB", (unsigned)((value + (1u << 20) - 1) >> 20));
-	} else if (value >= (1u << 10)) {
-        	snprintf(buf, buf_size, "%u KiB", (unsigned)((value + (1u << 10) - 1) >> 10));
-	} else {
-        	snprintf(buf, buf_size, "%u B", value);
-	}
+void get_size_string(u32 bytes, char *buf, size_t buf_size) {
+    static const char *units[] = {"B", "KiB", "MiB", "GiB"};
+    int shift = 0;
+    while (shift < 30 && (bytes >> shift) >= 1024) {
+        shift += 10;
+    }
+    u32 size = bytes >> shift;
+    u32 leftover = bytes & ((1u << shift) - 1);
+    u32 tenths = (u32)(((u64)leftover * 10) >> shift);
+    if (tenths) {
+        snprintf(buf, buf_size, "%u.%u %s", (unsigned)size, (unsigned)tenths, units[shift / 10]);
+    } else {
+        snprintf(buf, buf_size, "%u %s", (unsigned)size, units[shift / 10]);
+    }
 }
 
 u32 get_splash_size( void ) { // thanks Swiss

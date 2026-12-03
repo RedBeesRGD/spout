@@ -203,6 +203,8 @@ u8 get_drive_type( void ) {
 			return DriveType_WiiNROM;
 		case DRIVE_TYPE_RVTR:
 			return DriveType_RVTR;
+		case DRIVE_TYPE_RVTH:
+			return DriveType_RVTH;
 		case DRIVE_TYPE_NDEV:
 			return DriveType_NDEV;
 		case DRIVE_TYPE_RVA:
