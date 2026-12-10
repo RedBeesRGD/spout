@@ -10,6 +10,7 @@
 
 #include "console_info.h"
 #include "utils.h"
+#include "menu.h"
 
 #ifndef GAMECUBE_BUILD
 #include "3rdparty/libhaxx.h"
@@ -349,7 +350,6 @@ void libogc_init( void ) {
 
 int main( void ) {
 	libogc_init();
-	CON_EnableGecko(1, true);
 	#ifndef GAMECUBE_BUILD
 	if(!Haxx_GetBusAccess()) {
 		printf("Fatal error: Couldn't get bus access!\n\nPress any button to return to loader");
@@ -379,6 +379,8 @@ int main( void ) {
 	#endif
 
 	//SEEPROMDisplayInfo();
+	
+	do_main_menu();
 	
 	printf("\n\nPress any button to exit..");
 	

@@ -12,8 +12,8 @@ GC_LDFLAGS=-L${DEVKITPRO}/libogc2/gamecube/lib -logc -lm -mogc
 WII_CFLAGS=-I${DEVKITPRO}/libogc2/wii/include -DHW_RVL=1
 WII_LDFLAGS=-L${DEVKITPRO}/libogc2/wii/lib -lwiiuse -lbte -logc -lm -mrvl
 
-GC_SRC=src/main.c src/utils.c
-WII_SRC=src/main.c src/utils.c src/3rdparty/libdi.c src/3rdparty/liberror.c src/3rdparty/libgecko.c src/3rdparty/libhaxx.c src/3rdparty/libseeprom.c src/3rdparty/old_utils.c
+GC_SRC=src/main.c src/utils.c src/menu.c
+WII_SRC=src/main.c src/utils.c src/3rdparty/libdi.c src/3rdparty/liberror.c src/3rdparty/libgecko.c src/3rdparty/libhaxx.c src/3rdparty/libseeprom.c src/3rdparty/old_utils.c src/menu.c
 GC_OBJ=${GC_SRC:src/%.c=build/%.gc.o}
 WII_OBJ := $(patsubst src/%.c,build/%.wii.o,$(WII_SRC))
 

@@ -28,16 +28,40 @@ u8 get_dolphin_type( void ) {
 }
 
 u32 wait_for_pad( void ) {
-	while(1) {
-		#ifndef GAMECUBE_BUILD
+	u32 pressed_g = 0;
+	u32 pressed_w = 0;
+
+	while (1) {
 		WPAD_ScanPads();
-		u32 pressed_w = WPAD_ButtonsDown(0);
-		if(pressed_w) return pressed_w;
-		#endif
 		PAD_ScanPads();
-		u32 pressed = PAD_ButtonsDown(0);
-		if(pressed) return pressed;
+
+		pressed_g = PAD_ButtonsDown(0);
+		pressed_w = WPAD_ButtonsDown(0);
+
+		if (pressed_g || pressed_w) break;
 	}
+
+	if ((pressed_g == PAD_BUTTON_A) || (pressed_w == WPAD_BUTTON_A)) {
+	   return BUTTON_A;
+  	}
+
+	if ((pressed_g == PAD_BUTTON_B) || (pressed_w == WPAD_BUTTON_B)) {
+		return BUTTON_B;
+	}
+
+	if ((pressed_g == PAD_BUTTON_START) || (pressed_w == WPAD_BUTTON_HOME)) {
+		return BUTTON_START;
+	}
+
+	if ((pressed_g == PAD_BUTTON_UP) || (pressed_w == WPAD_BUTTON_UP)) {
+		return BUTTON_UP;
+	}
+
+	if ((pressed_g == PAD_BUTTON_DOWN) || (pressed_w == WPAD_BUTTON_DOWN)) {
+		return BUTTON_DOWN;
+	}
+
+	return BUTTON_UNK;
 }
 
 bool is_wii(u8 index) {
