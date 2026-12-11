@@ -11,6 +11,8 @@
 #include "console_info.h"
 #include "utils.h"
 #include "menu.h"
+#include "otp.h"
+#include "main.h"
 
 #ifndef GAMECUBE_BUILD
 #include "3rdparty/libhaxx.h"
@@ -24,8 +26,10 @@ int gColumn = 0;
 #define CURSOR "->"
 
 enum MainMenuOpt {
+	#ifndef GAMECUBE_BUILD
 	MainMenu_ViewOtp,
-	MainMenu_ViewSeeprom,
+	#endif
+//	MainMenu_ViewSeeprom,
 	MainMenu_Exit,
 	MainMenu_Count
 };
@@ -74,10 +78,13 @@ void subscreen(int baserow) {
 
 int main_menu_handler(int opt) {
 	switch(opt) {
+		#ifndef GAMECUBE_BUILD
 		case MainMenu_ViewOtp:
+			print_otp();
 			break;
-		case MainMenu_ViewSeeprom:
-			break;
+		#endif
+	//	case MainMenu_ViewSeeprom:
+	//		break;
 		case MainMenu_Exit:
 			exit(0);
 		default:
@@ -134,14 +141,20 @@ void do_menu(struct Menu* menu) {
 }
 
 void do_main_menu() {
-	const char *items[] = { "View OTP info", "View SEEPROM info", "Exit"};
+	#ifndef GAMECUBE_BUILD
+	const char *items[] = { "View OTP info", "Exit"};
+	#else
+	const char *items[] = { "Exit" };
+	#endif 
+
 	struct Menu main_menu = {
 		.menu_str = items,
 		.enum_last = MainMenu_Count,
-		.baserow = 12,
+		.baserow = 15,
 		.handler = main_menu_handler,
 	};
 
+	print_console_info();
 	do_menu(&main_menu);
 }
 

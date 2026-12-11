@@ -13,5 +13,6 @@
 #define COLOR_RESET "\x1b[39m\x1b[40m"
 
 void do_main_menu();
+void subscreen(int baserow);
 
 #endif

@@ -8,6 +8,18 @@
 #include "utils.h"
 #include "console_info.h"
 
+char *bytes_to_str(void* bytes, size_t bytes_len, char* str) {
+	for (int i = 0; i < bytes_len; i++) {
+		snprintf(str + i * 3, 4, "%02x ", ((const u8 *)bytes)[i]);
+	}
+
+	if (bytes_len == 0) {
+		str[0] = '\0';
+	}
+
+	return str;
+}
+
 u8 get_dolphin_type( void ) {
 	#ifndef GAMECUBE_BUILD
 	int fd = IOS_Open("/dev/dolphin", 1);
@@ -32,11 +44,15 @@ u32 wait_for_pad( void ) {
 	u32 pressed_w = 0;
 
 	while (1) {
+		#ifndef GAMECUBE_BUILD
 		WPAD_ScanPads();
+		#endif
 		PAD_ScanPads();
 
 		pressed_g = PAD_ButtonsDown(0);
+		#ifndef GAMECUBE_BUILD
 		pressed_w = WPAD_ButtonsDown(0);
+		#endif
 
 		if (pressed_g || pressed_w) break;
 	}

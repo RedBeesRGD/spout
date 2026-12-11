@@ -11,6 +11,7 @@
 #include "console_info.h"
 #include "utils.h"
 #include "menu.h"
+#include "main.h"
 
 #ifndef GAMECUBE_BUILD
 #include "3rdparty/libhaxx.h"
@@ -21,6 +22,20 @@ static void *xfb = NULL;
 static GXRModeObj *rmode = NULL;
 
 struct console c = {0};
+
+void print_console_info() {
+	subscreen(3);
+	printf("\n\n");
+	printf("Console Type: %s\n", c.full_console_type_str);
+	printf("CPU: %s\n", c.cpu_type_str);
+	printf("Chipset: %s\n", c.chipset_type_str);
+	printf("RAM info:\n        %s\n", c.ram_info_str);
+	printf("\e[1G");
+	#ifndef GAMECUBE_BUILD
+	printf("Drive type: %s\n", c.drive_type_str);
+	printf("Drive date: %s\n", c.drive_date_str);
+	#endif
+}
 
 u8 get_cpu_type( void ) {
 	switch(c.pvr) {
@@ -366,22 +381,9 @@ int main( void ) {
 	#endif
 
 	get_all_console_info();
-	
-	printf("\n\n");
-	printf("Console Type: %s\n", c.full_console_type_str);
-	printf("CPU: %s\n", c.cpu_type_str);
-	printf("Chipset: %s\n", c.chipset_type_str);
-	printf("RAM info:\n        %s\n", c.ram_info_str);
-	printf("\e[1G");
-	#ifndef GAMECUBE_BUILD
-	printf("Drive type: %s\n", c.drive_type_str);
-	printf("Drive date: %s\n", c.drive_date_str);
-	#endif
 
-	//SEEPROMDisplayInfo();
-	
 	do_main_menu();
-	
+		
 	printf("\n\nPress any button to exit..");
 	
 	wait_for_pad();
