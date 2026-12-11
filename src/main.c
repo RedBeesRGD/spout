@@ -373,7 +373,7 @@ int main( void ) {
 	}
 	#endif
 
-	printf("\e[0;36mSpout\e[0;37m");
+	print_color(BLUE, "Spout");
 	#ifdef GAMECUBE_BUILD
 	printf(" - GameCube Version");
 	#else

@@ -41,18 +41,6 @@ struct Menu {
 	int (*handler)(int);
 };
 
-
-int print_color(const char *color, const char *fmt, ...)
-{
-    va_list args;
-    va_start(args, fmt);
-    fputs(color, stdout);
-    int n = vprintf(fmt, args);
-    fputs(COLOR_RESET, stdout);
-    va_end(args);
-    return n;
-}
-
 u8 row_to_opt(u8 row, u8 baserow) {
 	return row - baserow;
 }

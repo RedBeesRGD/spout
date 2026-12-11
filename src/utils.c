@@ -20,6 +20,17 @@ char *bytes_to_str(void* bytes, size_t bytes_len, char* str) {
 	return str;
 }
 
+int print_color(const char *color, const char *fmt, ...)
+{
+    va_list args;
+    va_start(args, fmt);
+    fputs(color, stdout);
+    int n = vprintf(fmt, args);
+    fputs(COLOR_RESET, stdout);
+    va_end(args);
+    return n;
+}
+
 u8 get_dolphin_type( void ) {
 	#ifndef GAMECUBE_BUILD
 	int fd = IOS_Open("/dev/dolphin", 1);

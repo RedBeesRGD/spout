@@ -14,5 +14,6 @@
 
 void do_main_menu();
 void subscreen(int baserow);
+void text_newline();
 
 #endif
